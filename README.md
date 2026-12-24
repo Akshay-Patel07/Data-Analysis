@@ -103,13 +103,14 @@ pip install pandas numpy matplotlib seaborn scipy statsmodels streamlit plotly t
 ```
 
 1. Open the relevant `.ipynb` file in Google Colab.
-2. Upload the corresponding dataset (`walmart_data.csv`, `yulu.csv`, or `forest_degrad.csv`).
+2. Upload the corresponding dataset (`walmart_data.csv`, `yulu.csv`, or `forest_degrad.csv`). The datasets are not stored in this repository.
 3. Run all cells sequentially.
 
-For the Forest Degradation Dashboard specifically, run the Streamlit app locally with:
+For the Forest Degradation Dashboard, the notebook writes the Streamlit app to `app.py` (using `%%writefile`) and serves it through ngrok. To run the app locally instead, run the notebook cell that creates `app.py`, then:
 ```bash
 streamlit run app.py
 ```
+The ngrok step needs your own ngrok auth token, set as the `NGROK_AUTHTOKEN` environment variable.
 
 ---
 
@@ -117,16 +118,9 @@ streamlit run app.py
 
 ```
 .
-├── walmart/
-│   ├── walmart_case_study.ipynb
-│   └── walmart_data.csv
-├── yulu/
-│   ├── yulu_case_study.ipynb
-│   └── yulu.csv
-├── forest_degradation/
-│   ├── forest_dashboard.ipynb
-│   ├── app.py
-│   └── forest_degrad.csv
+├── WALMART_CASE_STUDY.ipynb         # Walmart customer purchase behavior analysis
+├── YULU_Business_Case_Study.ipynb   # Yulu bike rental demand analysis
+├── forest_degradation.ipynb         # Forest degradation dashboard (generates app.py)
 └── README.md
 ```
 
