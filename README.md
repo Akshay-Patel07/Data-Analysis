@@ -71,7 +71,7 @@ Each project in this portfolio follows a consistent approach: validate the data,
 - Built an interactive **Streamlit web application** featuring:
   - A dynamic Plotly bar chart ranking countries by forest loss percentage
   - A country-level lookup tool displaying forest area trends
-  - An integrated **text-generation model** (Hugging Face Transformers) to generate environmental awareness slogans on demand
+  - An integrated **text-generation model** (free GPT-2 from Hugging Face, run locally) to generate environmental awareness slogans on demand, with no paid API
 - Deployed the app for live access using ngrok tunneling
 
 **Key Findings:**
@@ -110,7 +110,7 @@ For the Forest Degradation Dashboard, the notebook writes the Streamlit app to `
 ```bash
 streamlit run app.py
 ```
-The ngrok step needs your own ngrok auth token, set as the `NGROK_AUTHTOKEN` environment variable.
+The ngrok step needs your own ngrok auth token. The notebook reads it from the `NGROK_AUTHTOKEN` environment variable or asks for it when the cell runs, so no token is stored in the notebook. The optional AI poster uses a free Hugging Face token from the `HF_TOKEN` environment variable.
 
 ---
 
